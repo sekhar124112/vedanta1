@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Integration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .test-container {
+            margin: 40px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .test-button {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.3s;
+        }
+        .test-button:hover {
+            background-color: #128C7E;
+        }
+        .test-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #e2f0fd;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>WhatsApp Integration Test</h1>
+    
+    <div class="test-container">
+        <h2>Test 1: WhatsApp Button Click</h2>
+        <p>This test will verify that clicking the WhatsApp button opens the chat with the correct number and default message.</p>
+        
+        <!-- WhatsApp Button Component -->
+        <div id="whatsapp-button">
+            <a href="#" id="whatsapp-link" class="test-button">
+                <span>Chat on WhatsApp</span>
+            </a>
+        </div>
+        
+        <div id="test1-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Test 2: Direct WhatsApp URL</h2>
+        <p>This test will open WhatsApp directly with a pre-filled message.</p>
+        
+        <button id="direct-test" class="test-button">Test Direct WhatsApp Link</button>
+        
+        <div id="test2-result" class="test-result"></div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Test 3: WhatsApp Web Detection</h2>
+        <p>This test will check if the device can open WhatsApp Web.</p>
+        
+        <button id="detect-whatsapp" class="test-button">Detect WhatsApp</button>
+        
+        <div id="test3-result" class="test-result"></div>
+    </div>
+
+    <script>
+        // Test 1: WhatsApp Button Click
+        document.getElementById('whatsapp-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            const resultDiv = document.getElementById('test1-result');
+            
+            try {
+                const phoneNumber = '919133332744'; // Vedanta Hospital's WhatsApp number (with country code) // Default test number
+                const defaultMessage = 'Welcome to *Vedanta Hospitals*! 🏥\n\n*How can we assist you today?*\n\nPlease select an option:\n1️⃣ *Book an Appointment*\n2️⃣ Emergency Care\n3️⃣ General Inquiry\n4️⃣ Doctor Availability\n5️⃣ Billing & Insurance\n\nFor immediate assistance, please call: *+91 91333 32744*';
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
+                
+                // Open WhatsApp in a new tab
+                window.open(whatsappUrl, '_blank');
+                
+                // Show success message
+                resultDiv.textContent = `✅ WhatsApp chat opened with number: ${phoneNumber} and message: "${defaultMessage}"`;
+                resultDiv.className = 'test-result success';
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.textContent = `❌ Error: ${error.message}`;
+                resultDiv.className = 'test-result error';
+                resultDiv.style.display = 'block';
+            }
+        });
+        
+        // Test 2: Direct WhatsApp URL
+        document.getElementById('direct-test').addEventListener('click', function() {
+            const resultDiv = document.getElementById('test2-result');
+            
+            try {
+                const phoneNumber = '919133332744'; // Vedanta Hospital's WhatsApp number (with country code)
+                const testMessage = 'Welcome to Vedanta Hospitals! 🏥\n\n*How can we assist you today?*\n\nPlease select an option:\n1️⃣ *Book an Appointment*\n2️⃣ Emergency Care\n3️⃣ General Inquiry\n4️⃣ Doctor Availability\n5️⃣ Billing & Insurance\n\nFor immediate assistance, please call: *+91 91333 32744*';
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(testMessage)}`;
+                
+                // Open WhatsApp in a new tab
+                window.open(whatsappUrl, '_blank');
+                
+                // Show success message
+                resultDiv.textContent = `✅ Direct WhatsApp link test successful!`;
+                resultDiv.className = 'test-result success';
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.textContent = `❌ Error: ${error.message}`;
+                resultDiv.className = 'test-result error';
+                resultDiv.style.display = 'block';
+            }
+        });
+        
+        // Test 3: WhatsApp Web Detection
+        document.getElementById('detect-whatsapp').addEventListener('click', function() {
+            const resultDiv = document.getElementById('test3-result');
+            
+            try {
+                // Check if the device is mobile
+                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                
+                if (isMobile) {
+                    // On mobile, we can't reliably detect WhatsApp Web, but we can check if the app is installed
+                    resultDiv.textContent = 'ℹ️ Mobile device detected. WhatsApp Web detection is not available on mobile devices.';
+                    resultDiv.className = 'test-result info';
+                } else {
+                    // On desktop, we can check if WhatsApp Web can be opened
+                    const phoneNumber = '919133332744'; // Vedanta Hospital's WhatsApp number (with country code)
+                    const whatsappWebUrl = `https://web.whatsapp.com/send?phone=${phoneNumber}`;
+                    
+                    // Try to open WhatsApp Web in a new tab
+                    const newWindow = window.open(whatsappWebUrl, '_blank');
+                    
+                    // Check if the window was opened successfully
+                    if (newWindow) {
+                        resultDiv.textContent = '✅ WhatsApp Web opened successfully in a new tab.';
+                        resultDiv.className = 'test-result success';
+                    } else {
+                        resultDiv.textContent = '⚠️ Could not open WhatsApp Web. It might be blocked by a popup blocker.';
+                        resultDiv.className = 'test-result info';
+                    }
+                }
+                
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.textContent = `❌ Error: ${error.message}`;
+                resultDiv.className = 'test-result error';
+                resultDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
